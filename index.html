@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mihir Sohoni — Portfolio 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.href='EA/style.css';}" />
+  <script>
+    // Auto-fallback if opened from Downloads/ instead of Downloads/EA/ or if macOS space chars differ
+    window.addEventListener(
+      "error",
+      function (e) {
+        const el = e.target;
+        if (!el || el.tagName !== "IMG") return;
+
+        const baseSrc = el.getAttribute("data-orig-src") || el.getAttribute("src");
+        if (!el.getAttribute("data-orig-src")) {
+          el.setAttribute("data-orig-src", baseSrc);
+        }
+
+        const spaceVariants = [
+          baseSrc,
+          baseSrc.replace(/ /g, " "),
+          baseSrc.replace(/ (am|pm)\.png$/i, " $1.png"),
+          baseSrc.replace(/ (am|pm)\.png$/i, " $1.png")
+        ];
+
+        const candidates = [];
+        spaceVariants.forEach((v) => {
+          if (!candidates.includes(v)) candidates.push(v);
+          const eaPath = "EA/" + v;
+          if (!candidates.includes(eaPath)) candidates.push(eaPath);
+        });
+
+        const nextIdx = parseInt(el.dataset.attempt || "0", 10) + 1;
+        if (nextIdx < candidates.length) {
+          el.dataset.attempt = String(nextIdx);
+          el.src = candidates[nextIdx];
+        }
+      },
+      true
+    );
+  </script>
+</head>
+<body id="home">
+
+  <!-- CUSTOM CURSOR FOLLOWER (TINY BURNT ORANGE STAR) -->
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true">
+    <svg class="cursor-star-svg" viewBox="0 0 64 64" fill="none">
+      <path
+        d="M32 4L39.8 21.8L59 24L44.6 37L48.6 56L32 46.2L15.4 56L19.4 37L5 24L24.2 21.8L32 4Z"
+        fill="#C6601F"
+        stroke="#0A0F14"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- TOP SCROLL PROGRESS INDICATOR -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="nav-wrapper" id="navWrapper">
+    <nav class="navbar">
+      <a href="#home" class="brand">Graphic Designer</a>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-item active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-item" data-section="about">About me</a></li>
+        <li><a href="#projects" class="nav-item" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav-item" data-section="contact">Contact Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO CIRCLE -->
+  <section class="hero">
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-circle" id="heroCircle">
+        <svg class="hero-sparkle" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path
+            d="M32 2C33.5 20 44 30.5 62 32C44 33.5 33.5 44 32 62C30.5 44 20 33.5 2 32C20 30.5 30.5 20 32 2Z"
+            fill="#C6601F"
+            stroke="#0A0F14"
+            stroke-width="2"
+          />
+        </svg>
+        <h1>Portfolio</h1>
+        <span class="hero-year">2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO CARD (LEFT-ANCHORED) -->
+  <section class="intro-section reveal-left">
+    <div class="intro-card">
+      <div class="image-box portrait-box">
+        <img src="Me.JPG" alt="Mihir Sohoni" />
+      </div>
+
+      <div class="intro-content">
+        <h2>Hello Im Mihir</h2>
+        <p class="subtitle">Communication Designer based in India</p>
+        <div class="text-box">
+          "I am driven by graphic design and the power of a good story. I view
+          the design world as an endless ocean, crafting my own vessel through
+          creative learning and bold experimentation."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT ME CARD (RIGHT-ANCHORED) -->
+  <section class="about-section reveal-right" id="about">
+    <div class="about-card">
+      <svg class="about-star" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path
+          d="M32 4L39.8 21.8L59 24L44.6 37L48.6 56L32 46.2L15.4 56L19.4 37L5 24L24.2 21.8L32 4Z"
+          fill="#C6601F"
+          stroke="#0A0F14"
+          stroke-width="2"
+        />
+      </svg>
+
+      <div class="about-content">
+        <h2>About Me</h2>
+        <p class="subtitle">Why hire me for your next project?</p>
+        <div class="text-box">
+          "What I bring to the table is a collaborative mindset and a talent for
+          creative problem-solving, ensuring every design effectively tells a
+          story. I can translate feedback into refined visual solutions with a
+          strong attention to detail, bridging complex ideas and impactful
+          communication design."
+        </div>
+      </div>
+
+      <div class="image-box portrait-box">
+        <img src="IMG_0015 (1).png" alt="Mihir Illustrated Portrait" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS ROW 1 -->
+  <section class="projects-section reveal-up" id="projects">
+    <div class="projects-header">
+      <h2>Projects</h2>
+      <p>
+        A collection of creative projects exploring graphic design, visual
+        communication, typography, 3D modeling, and storytelling. Click any card to view details.
+      </p>
+    </div>
+
+    <div class="slider-controls">
+      <button class="slider-btn prev-btn" onclick="slideProjects('projects-row-1', -1)" aria-label="Previous project">
+        <span class="btn-arrow">←</span>
+      </button>
+      <button class="slider-btn next-btn" onclick="slideProjects('projects-row-1', 1)" aria-label="Next project">
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <div class="projects-track" id="projects-row-1">
+      <!-- Project Card 1: The Royal Chess -->
+      <article class="project-card" data-project="0" tabindex="0" role="button" aria-label="Open The Royal Chess case study">
+        <div class="project-info">
+          <h3>The Royal Chess</h3>
+          <div class="project-desc">
+            Creating a custom lush scenery to go with the majestic jungle forest
+            theme, adding dramatic lighting and fog to level up the atmosphere
+            and bring the scene to life.
+          </div>
+        </div>
+        <div class="image-box project-img-box">
+          <img src="Chess1.jpg" alt="The Royal Chess" />
+        </div>
+      </article>
+
+      <!-- Project Card 2: The Perfume Bottle -->
+      <article class="project-card" data-project="1" tabindex="0" role="button" aria-label="Open The Perfume Bottle case study">
+        <div class="project-info">
+          <h3>The Perfume Bottle</h3>
+          <div class="project-desc">
+            Modeling a Valentino perfume bottle using advanced bevel options and
+            modifiers for realistic surface texture, paired with texture mapping
+            nodes for glass refraction and studio lighting.
+          </div>
+        </div>
+        <div class="image-box project-img-box">
+          <img src="perfume render.png" alt="The Perfume Bottle" />
+        </div>
+      </article>
+
+      <!-- Project Card 3: Doraemon 3D Render -->
+      <article class="project-card" data-project="2" tabindex="0" role="button" aria-label="Open Doraemon 3D Render case study">
+        <div class="project-info">
+          <h3>Doraemon 3D Render</h3>
+          <div class="project-desc">
+            Experimented with material creation, texture mapping, and shader
+            nodes to bring depth and detail to the model using lighting,
+            shading, and rendering techniques.
+          </div>
+        </div>
+        <div class="image-box project-img-box">
+          <img src="doreamon2.png" alt="Doraemon 3D Render" />
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SINGLE-LINE INFINITE MARQUEE -->
+  <div class="marquee-band" aria-label="Mihir Sohoni Portfolio 2026">
+    <div class="marquee-track">
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+      <span class="marquee-item">Mihir Sohoni Portfolio 2026 <span class="marquee-star">✦</span></span>
+    </div>
+  </div>
+
+  <!-- PROJECTS ROW 2 -->
+  <section class="projects-section reveal-up">
+    <div class="slider-controls">
+      <button class="slider-btn prev-btn" onclick="slideProjects('projects-row-2', -1)" aria-label="Previous project">
+        <span class="btn-arrow">←</span>
+      </button>
+      <button class="slider-btn next-btn" onclick="slideProjects('projects-row-2', 1)" aria-label="Next project">
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <div class="projects-track" id="projects-row-2">
+      <!-- Project Card 4: Typography Poster Series -->
+      <article class="project-card" data-project="3" tabindex="0" role="button" aria-label="Open Typography Poster Series case study">
+        <div class="project-info">
+          <h3>Typography Poster Series</h3>
+          <div class="project-desc">
+            Exhibit B puts poor typography on trial, highlighting how inadequate
+            spacing and overcrowded letterforms affect readability when visual
+            breathing space is ignored.
+          </div>
+        </div>
+        <div class="image-box project-img-box">
+          <img src="type.png" alt="Typography Poster Series" />
+        </div>
+      </article>
+
+      <!-- Project Card 5: Storybook Design -->
+      <article class="project-card" data-project="4" tabindex="0" role="button" aria-label="Open Storybook Design case study">
+        <div class="project-info">
+          <h3>Storybook Design</h3>
+          <div class="project-desc">
+            Character development and visual exploration for "Zingo's Adventure",
+            creating multiple character iterations alongside background design
+            and color palette selection.
+          </div>
+        </div>
+        <div class="image-box project-img-box">
+          <img src="poster.png" alt="Storybook Design" />
+        </div>
+      </article>
+
+      <!-- Project Card 6: BKC Map Making -->
+      <article class="project-card" data-project="5" tabindex="0" role="button" aria-label="Open BKC Map Making case study">
+        <div class="project-info">
+          <h3>BKC Map Making</h3>
+          <div class="project-desc">
+            An illustrated food guide exploring Mumbai's Bandra Kurla Complex
+            (BKC), mapping its diverse food scene from affordable street-side
+            bites to premium dining experiences.
+          </div>
+        </div>
+        <div class="image-box project-img-box">
+          <img src="idkkk.png" alt="BKC Map Making" />
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CREATIVE SKILLSET SECTION -->
+  <section class="skills-section reveal-up" id="skillsSection">
+    <svg class="bookmark-icon" viewBox="0 0 36 52" fill="none" aria-hidden="true">
+      <path
+        d="M2 2H34V49L18 37L2 49V2Z"
+        fill="#C6601F"
+        stroke="#0A0F14"
+        stroke-width="2"
+      />
+    </svg>
+
+    <div class="skills-pill">Creative Skillset</div>
+
+    <div class="skills-grid">
+      <div class="skills-bio">
+        I bring a collaborative mindset, creative problem-solving skills, and
+        adaptability to every project. Through active listening and attention to
+        detail, I turn ideas and feedback into impactful visual solutions that
+        communicate effectively.
+      </div>
+
+      <div class="skills-right">
+        <div class="skill-row">
+          <span class="skill-label">Video Editing</span>
+          <div class="skill-track">
+            <div class="skill-fill" data-target="72%" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-label">Storytelling</span>
+          <div class="skill-track">
+            <div class="skill-fill" data-target="85%" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="skill-row">
+          <span class="skill-label">Graphic Design</span>
+          <div class="skill-track">
+            <div class="skill-fill" data-target="92%" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="software-block">
+          <span class="software-pill">Software Proficiency</span>
+          <div class="software-badges">
+            <span class="adobe-badge" title="Adobe Photoshop">Ps</span>
+            <span class="adobe-badge" title="Adobe Illustrator">Ai</span>
+            <span class="adobe-badge" title="Adobe Lightroom">Lr</span>
+            <span class="adobe-badge" title="Adobe InDesign">Id</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="skills-star" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path
+        d="M32 4L39.8 21.8L59 24L44.6 37L48.6 56L32 46.2L15.4 56L19.4 37L5 24L24.2 21.8L32 4Z"
+        fill="#0A0F14"
+      />
+    </svg>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-section reveal-up" id="contact">
+    <div class="cta-bar">
+      <h2>Interested to work together?</h2>
+      <div class="cta-actions">
+        <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="mihir.sohoni@example.com" aria-label="Copy email address">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2.5" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copyEmailText">Copy Email</span>
+        </button>
+
+        <a href="mailto:mihir.sohoni@gmail.com" class="cta-btn">
+          <span>Connect with me</span>
+          <span class="cta-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 Mihir Sohoni. All rights reserved.</p>
+    <div class="social-links">
+      <a
+        href="https://www.linkedin.com/in/mihir-sohoni-10a949390/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
+        in
+      </a>
+      <a href="mailto:mihir.sohoni@gmail.com" aria-label="Email">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="3" />
+          <path d="M3 7.5L12 13.5L21 7.5" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- PROJECT LIGHTBOX MODAL (ADAPTED FROM YOUR FIGMA FRAMES) -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card" id="modalCard">
+      <div class="modal-top-bar">
+        <span class="modal-tag" id="modalTag">3D Modeling</span>
+        <div class="modal-nav-group">
+          <button type="button" class="modal-nav-btn" id="modalPrev" aria-label="Previous project">←</button>
+          <button type="button" class="modal-nav-btn" id="modalNext" aria-label="Next project">→</button>
+          <button type="button" class="modal-close-btn" id="modalClose" aria-label="Close popup">✕</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Figma-Inspired Case Study Layout -->
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- INTERACTIONS, LIGHTBOX, CURSOR, COPY EMAIL & SLIDER SCRIPT -->
+  <script>
+    // 1. Project Case Study Data (Matching your Figma Frames 5–10)
+    const projectsData = [
+      {
+        title: "The Royal Chess",
+        tag: "3D Environment & Lighting",
+        layout: "stacked",
+        image: "Chess1.jpg",
+        description:
+          "Creating a custom lush scenery to go with the majestic jungle forest theme, adding dramatic lighting and fog to level up the lighting game and using multiple elements to enhance the scene as much as possible.",
+        tools: ["Blender", "Cycles Render", "Lighting & Fog"]
+      },
+      {
+        title: "The Perfume Bottle",
+        tag: "3D Product Visualization",
+        layout: "split-right",
+        image: "perfume render.png",
+        description:
+          "Modelling a perfume bottle of a brand named Valentino using advanced options like bevel and using modifiers giving the perfume bottle a realistic texture, using texture mapping nodes giving the bottle a glass effect and using studio lighting to enhance the final output.",
+        tools: ["Blender", "Shader Nodes", "Studio Lighting"]
+      },
+      {
+        title: "Doraemon 3D Render",
+        tag: "3D Character & Shaders",
+        layout: "stacked",
+        image: "doreamon2.png",
+        description:
+          "Experimented with material creation, texture mapping and shader nodes to bring depth and detail to the model. Used lighting, shading and rendering techniques to achieve a polished, visually engaging final output.",
+        tools: ["Blender", "Material Nodes", "3D Modeling"]
+      },
+      {
+        title: "Typography Poster Series",
+        tag: "Editorial & Type Design",
+        layout: "split-left",
+        image: "type.png",
+        description:
+          "Exhibit B puts poor typography on trial, highlighting how inadequate spacing and overcrowded letterforms affect readability. Through compressed text arrangements and restricted spacing, the composition demonstrates how even simple messages can become difficult to interpret when visual breathing space is ignored.",
+        tools: ["Adobe Illustrator", "Typography", "Layout Grid"]
+      },
+      {
+        title: "Storybook Design",
+        tag: "Illustration & Visual Narrative",
+        layout: "split-left",
+        image: "poster.png",
+        description:
+          "This stage focused on character development and visual exploration. Multiple iterations of the character “Zingo” were created, along with background design and color palette selection for the final storybook.",
+        tools: ["Procreate", "Adobe Illustrator", "Adobe InDesign"]
+      },
+      {
+        title: "BKC Map Making",
+        tag: "Information & Map Design",
+        layout: "map-split",
+        image: "idkkk.png",
+        description:
+          "An illustrated food guide exploring Mumbai's Bandra Kurla Complex (BKC), mapping its diverse food scene from affordable street-side bites to premium dining experiences. The project combines location mapping, visual storytelling and categorisation to create an engaging food trail that helps people discover the neighbourhood through its food, budgets and hidden gems.",
+        tools: ["Adobe Illustrator", "Cartography", "Visual Storytelling"]
+      }
+    ];
+
+    // 2. Lightbox Modal Logic
+    const projectModal = document.getElementById("projectModal");
+    const modalBody = document.getElementById("modalBody");
+    const modalTag = document.getElementById("modalTag");
+    const modalClose = document.getElementById("modalClose");
+    const modalPrev = document.getElementById("modalPrev");
+    const modalNext = document.getElementById("modalNext");
+    let currentModalIndex = 0;
+
+    function renderModalContent(index) {
+      currentModalIndex = (index + projectsData.length) % projectsData.length;
+      const item = projectsData[currentModalIndex];
+      modalTag.textContent = item.tag;
+
+      const toolsHtml = item.tools
+        .map((t) => `<span class="modal-tool-pill">${t}</span>`)
+        .join("");
+
+      if (item.layout === "stacked") {
+        // Frame 5 & Frame 7 layout: Centered Title -> Wide Rounded Artwork -> Description Box
+        modalBody.className = "modal-body layout-stacked";
+        modalBody.innerHTML = `
+          <h2 class="modal-title centered" id="modalTitle">${item.title}</h2>
+          <div class="modal-media-box wide-media">
+            <img src="${item.image}" alt="${item.title}" />
+          </div>
+          <div class="modal-desc-box">
+            <p>${item.description}</p>
+            <div class="modal-tools">${toolsHtml}</div>
+          </div>
+        `;
+      } else if (item.layout === "split-right") {
+        // Frame 6 layout: Title Left + Tall Artwork Right -> Full-width Description Below
+        modalBody.className = "modal-body layout-split-right";
+        modalBody.innerHTML = `
+          <div class="modal-top-split">
+            <div class="modal-heading-col">
+              <h2 class="modal-title" id="modalTitle">${item.title}</h2>
+              <div class="modal-tools">${toolsHtml}</div>
+            </div>
+            <div class="modal-media-box tall-media">
+              <img src="${item.image}" alt="${item.title}" />
+            </div>
+          </div>
+          <div class="modal-desc-box">
+            <p>${item.description}</p>
+          </div>
+        `;
+      } else if (item.layout === "split-left") {
+        // Frame 8 & Frame 9 layout: Artwork Left + Title/Copy Right
+        modalBody.className = "modal-body layout-split-left";
+        modalBody.innerHTML = `
+          <div class="modal-side-grid">
+            <div class="modal-media-box poster-media">
+              <img src="${item.image}" alt="${item.title}" />
+            </div>
+            <div class="modal-side-text">
+              <h2 class="modal-title" id="modalTitle">${item.title}</h2>
+              <div class="modal-desc-box">
+                <p>${item.description}</p>
+              </div>
+              <div class="modal-tools">${toolsHtml}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Frame 10 layout: Title Top -> Illustrated Map Left + Description Right
+        modalBody.className = "modal-body layout-map-split";
+        modalBody.innerHTML = `
+          <h2 class="modal-title" id="modalTitle">${item.title}</h2>
+          <div class="modal-side-grid">
+            <div class="modal-media-box poster-media">
+              <img src="${item.image}" alt="${item.title}" />
+            </div>
+            <div class="modal-side-text">
+              <div class="modal-desc-box">
+                <p>${item.description}</p>
+              </div>
+              <div class="modal-tools">${toolsHtml}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function openProjectModal(index) {
+      renderModalContent(index);
+      projectModal.hidden = false;
+      requestAnimationFrame(() => {
+        projectModal.classList.add("is-open");
+      });
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      setTimeout(() => {
+        projectModal.hidden = true;
+      }, 250);
+    }
+
+    document.querySelectorAll(".project-card").forEach((card) => {
+      const idx = parseInt(card.dataset.project, 10);
+      card.addEventListener("click", () => openProjectModal(idx));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProjectModal(idx);
+        }
+      });
+    });
+
+    modalClose.addEventListener("click", closeProjectModal);
+    modalPrev.addEventListener("click", () => renderModalContent(currentModalIndex - 1));
+    modalNext.addEventListener("click", () => renderModalContent(currentModalIndex + 1));
+
+    projectModal.addEventListener("click", (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (projectModal.hidden) return;
+      if (e.key === "Escape") closeProjectModal();
+      if (e.key === "ArrowLeft") renderModalContent(currentModalIndex - 1);
+      if (e.key === "ArrowRight") renderModalContent(currentModalIndex + 1);
+    });
+
+    // 3. One-Click Copy Email Button
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const copyEmailText = document.getElementById("copyEmailText");
+
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = copyEmailBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (err) {
+        const tempInput = document.createElement("input");
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      }
+
+      copyEmailBtn.classList.add("is-copied");
+      copyEmailText.textContent = "Copied!";
+      setTimeout(() => {
+        copyEmailBtn.classList.remove("is-copied");
+        copyEmailText.textContent = "Copy Email";
+      }, 2000);
+    });
+
+    // 4. Smooth Custom Cursor Dot (Desktop Pointer)
+    const cursorFollower = document.getElementById("cursorFollower");
+    const cursorLabel = document.getElementById("cursorLabel");
+
+    if (cursorFollower && window.matchMedia("(pointer: fine)").matches) {
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let dotX = mouseX;
+      let dotY = mouseY;
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorFollower.style.opacity = "1";
+      });
+
+      document.addEventListener("mouseleave", () => {
+        cursorFollower.style.opacity = "0";
+      });
+
+      function animateCursor() {
+        dotX += (mouseX - dotX) * 0.22;
+        dotY += (mouseY - dotY) * 0.22;
+        cursorFollower.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(animateCursor);
+      }
+      requestAnimationFrame(animateCursor);
+
+      // Expand into "View" pill on Project Cards
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          cursorFollower.classList.add("is-view");
+          cursorLabel.textContent = "View";
+        });
+        card.addEventListener("mouseleave", () => {
+          cursorFollower.classList.remove("is-view");
+          cursorLabel.textContent = "";
+        });
+      });
+
+      // Subtle ring pulse on buttons & links
+      document.querySelectorAll("a, button").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          if (!cursorFollower.classList.contains("is-view")) {
+            cursorFollower.classList.add("is-link");
+          }
+        });
+        el.addEventListener("mouseleave", () => {
+          cursorFollower.classList.remove("is-link");
+        });
+      });
+    }
+
+    // 5. Horizontal Project Carousel Slider (Loops cleanly)
+    function slideProjects(trackId, direction) {
+      const track = document.getElementById(trackId);
+      const card = track.querySelector(".project-card");
+      const scrollAmount = card.offsetWidth + 28;
+
+      if (direction === 1 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else if (direction === -1 && track.scrollLeft <= 10) {
+        track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: direction * scrollAmount, behavior: "smooth" });
+      }
+    }
+
+    // 6. Scroll Progress Bar, Navbar Elevation & Active Section Spy
+    const scrollProgress = document.getElementById("scrollProgress");
+    const navWrapper = document.getElementById("navWrapper");
+    const navItems = document.querySelectorAll(".nav-item");
+    const sectionIds = ["home", "about", "projects", "contact"];
+    let lockedSection = null;
+    let lockTimeout = null;
+
+    function setActiveNav(sectionName) {
+      navItems.forEach((link) => {
+        link.classList.toggle("active", link.dataset.section === sectionName);
+      });
+    }
+
+    navItems.forEach((link) => {
+      link.addEventListener("click", () => {
+        lockedSection = link.dataset.section;
+        setActiveNav(lockedSection);
+        clearTimeout(lockTimeout);
+        lockTimeout = setTimeout(() => {
+          lockedSection = null;
+        }, 900);
+      });
+    });
+
+    ["wheel", "touchstart"].forEach((evt) => {
+      window.addEventListener(
+        evt,
+        () => {
+          lockedSection = null;
+        },
+        { passive: true }
+      );
+    });
+
+    function handleScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = progress + "%";
+
+      if (scrollTop > 24) {
+        navWrapper.classList.add("is-scrolled");
+      } else {
+        navWrapper.classList.remove("is-scrolled");
+      }
+
+      if (lockedSection) {
+        setActiveNav(lockedSection);
+        return;
+      }
+
+      let currentSection = "home";
+      const atBottom = window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24;
+
+      if (atBottom) {
+        currentSection = "contact";
+      } else {
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= 220) {
+              currentSection = id;
+            }
+          }
+        });
+      }
+
+      setActiveNav(currentSection);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    // 7. Scroll-Reveal Choreography & Skill Bar Fill Animation
+    const revealElements = document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right");
+    const skillFills = document.querySelectorAll(".skill-fill");
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+
+          if (entry.target.id === "skillsSection") {
+            skillFills.forEach((bar, index) => {
+              setTimeout(() => {
+                bar.style.width = bar.dataset.target;
+              }, index * 140);
+            });
+          }
+
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.16 }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 8. Subtle Tactile 3D Tilt on Hero Circle
+    const heroStage = document.getElementById("heroStage");
+    const heroCircle = document.getElementById("heroCircle");
+
+    if (heroStage && heroCircle && window.matchMedia("(pointer: fine)").matches) {
+      heroStage.addEventListener("mousemove", (e) => {
+        const rect = heroStage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroCircle.style.transform = `rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) scale(1.02)`;
+      });
+
+      heroStage.addEventListener("mouseleave", () => {
+        heroCircle.style.transform = "rotateX(0deg) rotateY(0deg) scale(1)";
+      });
+    }
+  </script>
+
+</body>
+</html>
